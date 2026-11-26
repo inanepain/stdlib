@@ -10,17 +10,17 @@
  *
  * PHP version 8.5
  *
- * @author Philip Michael Raab<philip@cathedral.co.za>
- * @package inanepain\stdlib
+ * @author   Philip Michael Raab<philip@cathedral.co.za>
+ * @package  inanepain\stdlib
  * @category stdlib
  *
- * @license UNLICENSE
- * @license https://unlicense.org/UNLICENSE UNLICENSE
+ * @license  UNLICENSE
+ * @license  https://unlicense.org/UNLICENSE UNLICENSE
  *
  * _version_ $version
  */
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace Inane\Stdlib\String;
 
@@ -99,7 +99,8 @@ class StringCaseConverter {
      */
     public static function kebabToCamel(string $string): string {
         $string = strtolower(trim($string, '-'));
-        return preg_replace_callback('/-([a-z])/', static function ($matches) {
+
+        return preg_replace_callback('/-([a-z])/', static function($matches) {
             return strtoupper($matches[1]);
         }, $string);
     }
@@ -108,15 +109,16 @@ class StringCaseConverter {
      * Converts a snake_case string to camelCase or PascalCase.
      *
      * @param string $string The input string in snake_case format.
-     * @param bool $pascal If true, converts to PascalCase; otherwise, converts to camelCase. Default is false.
+     * @param bool   $pascal If true, converts to PascalCase; otherwise, converts to camelCase. Default is false.
      *
      * @return string The converted string in camelCase or PascalCase.
      */
     public static function snakeToCamel(string $string, bool $pascal = false): string {
         $string = strtolower(trim($string, '_'));
-        $camel = preg_replace_callback('/_([a-z])/', static function ($matches) {
+        $camel = preg_replace_callback('/_([a-z])/', static function($matches) {
             return strtoupper($matches[1]);
         }, $string);
+
         return $pascal ? ucfirst($camel) : $camel;
     }
 
@@ -129,6 +131,7 @@ class StringCaseConverter {
      */
     public static function camelToKebab(string $string): string {
         $string = lcfirst($string);
+
         return strtolower(preg_replace('/([A-Z])/', '-$1', $string));
     }
 
@@ -142,7 +145,7 @@ class StringCaseConverter {
     public static function pascalToKebab(string $string): string {
         return $string
                 |> lcfirst(...)
-                |> (fn($x) => preg_replace('/([A-Z])/', '-$1', $x))
+                |> preg_replace('/([A-Z])/', '-$1', ?)
                 |> strtolower(...);
     }
 
@@ -177,6 +180,7 @@ class StringCaseConverter {
      */
     public static function camelToSnake(string $string): string {
         $string = lcfirst($string);
+
         return strtolower(preg_replace('/([A-Z])/', '_$1', $string));
     }
 
@@ -190,16 +194,16 @@ class StringCaseConverter {
     public static function pascalToSnake(string $string): string {
         return $string
                 |> lcfirst(...)
-                |> (fn($x) => preg_replace('/([A-Z])/', '_$1', $x))
+                |> preg_replace('/([A-Z])/', '_$1', ?)
                 |> strtolower(...);
     }
 
     /**
      * Converts a string from one capitalisation style to another.
      *
-     * @param string $string The input string to be converted.
-     * @param Capitalisation $from The current capitalisation style of the input string.
-     * @param Capitalisation $to The desired capitalisation style for the output string.
+     * @param string         $string The input string to be converted.
+     * @param Capitalisation $from   The current capitalisation style of the input string.
+     * @param Capitalisation $to     The desired capitalisation style for the output string.
      *
      * @return string The converted string in the desired capitalisation style.
      */
