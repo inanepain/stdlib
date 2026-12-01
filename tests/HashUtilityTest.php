@@ -102,8 +102,8 @@ final class HashUtilityTest extends TestCase {
      *
      * @return void
      */
-    public function testListAlgorythemsReturnsAvailableAlgorithms(): void {
-        $algorithms = HashUtility::listAlgorythems();
+    public function testListAlgorithmsReturnsAvailableAlgorithms(): void {
+        $algorithms = HashUtility::listAlgorithms();
 
         $this->assertIsArray($algorithms);
         $this->assertContains('md5', $algorithms);

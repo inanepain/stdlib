@@ -143,7 +143,7 @@ class HashUtility {
         return $hash;
     }
 
-    public static function listAlgorythems(): array {
+    public static function listAlgorithms(): array {
         return hash_algos();
     }
 }
