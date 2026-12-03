@@ -25,10 +25,8 @@ declare(strict_types=1);
 namespace Inane\Stdlib;
 
 use Inane\Stdlib\Enum\CoreEnumInterface;
+use Inane\Stdlib\Enum\CoreEnumTrait;
 
-use function strcasecmp;
-
-use const false;
 use const null;
 use const PHP_OS_FAMILY;
 use const true;
@@ -39,28 +37,20 @@ use const true;
  * @version 0.1.0
  */
 enum Os: string implements CoreEnumInterface {
+	/** BSD family systems. */
 	case BSD = 'bsd';
+	/** Apple macOS. */
 	case Darwin = 'darwin';
+	/** Linux distributions. */
 	case Linux = 'linux';
+	/** Solaris family systems. */
 	case Solaris = 'solaris';
+	/** Microsoft Windows. */
 	case Windows = 'windows';
+	/** Unrecognised operating system. */
 	case Unknown = 'unknown';
 
-	/**
-     * Example implementation: Try get enum from name
-     *
-     * @param string $name
-     * @param bool   $ignoreCase case insensitive option
-     *
-     * @return null|static
-     */
-    public static function tryFromName(string $name, bool $ignoreCase = false): ?static {
-        foreach (static::cases() as $case)
-            if (($ignoreCase && strcasecmp($case->name, $name) == 0) || $case->name === $name)
-                return $case;
-
-        return null;
-    }
+    use CoreEnumTrait;
 
 	/**
 	 * Try to identify current Operating System
@@ -68,8 +58,10 @@ enum Os: string implements CoreEnumInterface {
 	 * @param null|string $phpOsFamily contents of `PHP_OS_FAMILY` constant
 	 *
 	 * @return static operating system
+	 *
+	 * @throws \Throwable never thrown in practice; lookup failures fall back to `Unknown`
 	 */
-	public static function Identify(?string $phpOsFamily = null): static {
-		return static::tryFromName($phpOsFamily ?? PHP_OS_FAMILY, true) ?? static::Unknown;
+	public static function Identify(?string $phpOsFamily = null): self {
+		return self::tryFromName($phpOsFamily ?? PHP_OS_FAMILY, true) ?? static::Unknown;
 	}
 }
