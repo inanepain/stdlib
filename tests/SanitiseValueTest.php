@@ -6,6 +6,7 @@
  * Inane Framework
  *
  * $Id$
+ *
  * $Date$
  *
  * PHP version 8.5
@@ -15,9 +16,7 @@
  * @category inane-fw
  *
  * @license  UNLICENSE
- * @license  https://unlicense.org/UNLICENSE UNLICENSE
- *
- * _version_ $Version$
+ * @license  https://unlicense.org/UNLICENSE UNLICENSE$
  */
 
 declare(strict_types = 1);

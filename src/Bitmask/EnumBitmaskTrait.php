@@ -4,6 +4,7 @@
  * Inane: Stdlib
  * Common classes that cover a wide range of cases that are used throughout the inanepain libraries.
  * $Id$
+ *
  * $Date$
  * PHP version 8.5
  *
