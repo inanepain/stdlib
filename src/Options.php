@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\stdlib
@@ -23,6 +23,7 @@ declare(strict_types = 1);
 
 namespace Inane\Stdlib;
 
+use ArrayAccess;
 use ArrayObject as SystemArrayObject;
 use Exception;
 use Inane\Config\Config;
@@ -70,7 +71,9 @@ use const null;
  *
  * @todo    : version bump
  *
- * @version 0.17.0
+ * @version $Version$
+ *          
+ * @implements ArrayAccess<string, mixed>
  * @property null|OptionsInterface|Options|mixed $category
  */
 class Options implements OptionsInterface {
@@ -164,7 +167,7 @@ class Options implements OptionsInterface {
     }
 
     /**
-     * Deep clone of an instance ensuring that nested <strong>Inane\Stdlib\Options</strong> are cloned.
+     * A deep clone of an instance ensuring that nested <strong>Inane\Stdlib\Options</strong> are cloned.
      *
      * @return void
      */
@@ -349,7 +352,6 @@ class Options implements OptionsInterface {
      *
      * @return void
      *
-     * @throws JsonException
      * @throws RuntimeException
      */
     public function __set(mixed $key, mixed $value) {
@@ -559,10 +561,8 @@ class Options implements OptionsInterface {
             elseif ($value instanceof OptionsInterface) $this->data[$key] = new static($value->toArray(), $this->allowModifications);
             else $this->data[$key] = $value;
         } elseif ($value instanceof OptionsInterface) $this->data[$key] = new static($value->toArray(), $this->allowModifications);
-        else {
-            if (is_int($key)) $this->data[] = $value;
-            else $this->data[$key] = $value;
-        }
+        elseif (is_int($key)) $this->data[] = $value;
+        else $this->data[$key] = $value;
 
         return $this;
     }
@@ -638,7 +638,6 @@ class Options implements OptionsInterface {
      * @param array                                                $exclude A list of keys to ignore.
      *
      * @return Options
-     * @throws JsonException
      */
     public function complete(array|SystemArrayObject|ArrayObject|OptionsInterface $merge, array $exclude = []): self {
         if (!$merge instanceof OptionsInterface) $merge = new static($merge);
@@ -657,8 +656,8 @@ class Options implements OptionsInterface {
     /**
      * Prevent any more modifications being made to this instance.
      *
-     * Useful after merge() has been used to merge multiple OptionsInterface objects
-     * into one object which should then not be modified again.
+     * Useful after a merge() has been used to merge multiple OptionsInterface objects
+     * into one object that should then not be modified again.
      *
      * @return self
      */
@@ -859,7 +858,6 @@ class Options implements OptionsInterface {
      * @since 0.10.3
      *
      * @return iterable|static values
-     * @throws JsonException
      */
     public function values(): iterable|static {
         $values = array_values($this->toArray());
@@ -933,7 +931,7 @@ class Options implements OptionsInterface {
     }
 
     /**
-     * Specify data which should be serialized to JSON
+     * Specify data that should be serialized to JSON
      *
      * @link  https://php.net/manual/en/jsonserializable.jsonserialize.php
      *
@@ -953,7 +951,6 @@ class Options implements OptionsInterface {
      * @param string $group property to group entries by
      *
      * @return static grouped options
-     * @throws JsonException
      */
     public function groupBy(string $group): static {
         return new static(array_reduce($this->toArray(), static function(array $accumulator, array $element) use ($group) {
