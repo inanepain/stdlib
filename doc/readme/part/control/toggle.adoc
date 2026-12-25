@@ -44,7 +44,7 @@ public function __construct(
 |The value that is used when the state is off.
 |===
 
-.Throws: `InvalidArgumentException` — When invalid types are supplied for `$on` or `$off`.
+.Throws: `TypeError` — When invalid types are supplied for `$on` or `$off`.
 
 NOTE: The state is stored inverted on construction so that the first toggle yields `$initialState`. Consequently `$state` and `$value` report the opposite of `$initialState` until the first toggle.
 

@@ -1,10 +1,10 @@
 = Enum Bitmask
 
-This section documents the `BitmaskEnumTrait` used to add bitmask (flags) behaviour to backed `enum`s.
+This section documents the `EnumBitmaskTrait` used to add bitmask (flags) behaviour to backed `enum`s.
 
 == Overview
 
-`BitmaskEnumTrait` provides a concise API for working with integer bitmasks on PHP 8.5+ backed enums. It enables:
+`EnumBitmaskTrait` provides a concise API for working with integer bitmasks on PHP 8.6+ backed enums. It enables:
 
 - Combining multiple enum cases into a single integer mask
 - Checking if any or all cases are set in a mask
@@ -30,10 +30,10 @@ Static helpers on the enum using the trait:
 - `combine(self ...$flags): int` — ORs cases to a single mask.
 - `hasAny(int $mask): bool` — True if any defined case is present in the mask.
 - `hasAll(int $mask): bool` — True if all defined cases are present in the mask.
-- `has(int $mask, self $flag): bool` — True if the given case is present in the mask.
-- `add(int $mask, self $flag): int` — Returns a mask with the case added.
-- `remove(int $mask, self $flag): int` — Returns a mask with the case removed.
-- `list(int $mask): array<self>` — Returns the enum cases present in the mask.
+- `has(int $mask, int|self $flag): bool` — True if the given case or bits are present in the mask.
+- `add(int $mask, int|self $flag): int` — Returns a mask with the case added.
+- `remove(int $mask, int|self $flag): int` — Returns a mask with the case removed.
+- `list(int $mask): array<self>` — Returns the enum cases present in the mask, keyed by their position in `cases()`.
 
 Instance helpers in an enum case:
 
@@ -55,10 +55,10 @@ The following example shows a typical permission enum using the trait.
 <?php
 declare(strict_types=1);
 
-use Inane\Stdlib\Bitmask\BitmaskEnumTrait;
+use Inane\Stdlib\Bitmask\EnumBitmaskTrait;
 
 enum Permission: int {
-    use BitmaskEnumTrait;
+    use EnumBitmaskTrait;
 
     case Read    = 1 << 0; // 1
     case Write   = 1 << 1; // 2
@@ -89,7 +89,7 @@ $mask = Permission::add($mask, Permission::Delete);        // add Delete
 $mask = Permission::Write->removeFrom($mask);               // remove Write
 
 // List set flags
-$set = Permission::list($mask); // [Permission::Read, Permission::Delete]
+$set = Permission::list($mask); // [0 => Permission::Read, 3 => Permission::Delete]
 ----
 ====
 

@@ -23,13 +23,13 @@ All output classes share the same constructor and method:
 
 [source,php]
 ----
-public function __construct(protected mixed $inputData);
+public function __construct(protected mixed $inputData = null);
 
-public function output(): mixed;
+public function output(mixed $inputData = null): mixed;
 ----
 
 The `output()` method is lazy-loaded; the processing happens once and the result
-is cached in the `outputData` property.
+is cached in the `outputData` property. Passing different, non-null data to `output()` replaces the input and clears the cache.
 
 == Usage
 
@@ -42,8 +42,8 @@ it to an array accordingly.
 ----
 use Inane\Stdlib\Output\ArrayOutput;
 
-// From an object (recursive conversion)
-$output = new ArrayOutput($myObject);
+// From a Traversable object (recursive conversion)
+$output = new ArrayOutput(new ArrayIterator(['a' => 1]));
 $array = $output->output();
 
 // From a JSON string
@@ -59,15 +59,18 @@ $array = $output->output(); // ['a' => 1]
 
 1. If input is an **array**, it is returned as is.
 2. If input is a **string**:
+   - If it is **XML**, it is parsed to a `SimpleXMLElement` and then treated as an object.
    - Tries to decode as **JSON**.
    - If not JSON, tries to **unserialize**.
    - If both fail, wraps the string in an array: `[$input]`.
-3. If input is an **object**, it uses `iteratorToArrayDeep` to convert it recursively.
+3. If input is a **Traversable** object, it uses `iteratorToArrayDeep` to convert it recursively. Other objects throw a `\TypeError`.
 4. For any other type, it wraps the input in an array: `[$input]`.
 
 === JsonStringOutput
 
-Converts any input into a JSON string using `Inane\Stdlib\Json`.
+Converts input into a JSON string using `Inane\Stdlib\Json`.
+
+WARNING: String input is not currently supported and results in an `Error`.
 
 [source,php]
 ----
@@ -169,21 +172,11 @@ class MyCustomOutput extends AbstractOutput {
 
 A more complete example, using an `Output` class as a property.
 
-.Complete Eample
+.Complete Example
 [%collapsible]
 ====
 [source,php]
 ----
-$opt = new \Inane\Stdlib\Options([
-    'one' => $data,
-    'two' => [
-        'two' => 2,
-        'three' => [
-            'four' => 'five',
-        ],
-    ],
-]);
-
 final class SomeThing {
     /**
      * Handles the output data and processes it appropriately.
@@ -216,7 +209,7 @@ final class SomeThing {
      *
      * @throws \InvalidArgumentException If the provided output handler is invalid.
      */
-    public function setOutput(\Inane\Stdlib\Output\OutputInterface $outputHandler): void {
+    public function setOutputHandler(\Inane\Stdlib\Output\OutputInterface $outputHandler): void {
         $this->outputHandler = $outputHandler;
     }
 
@@ -232,6 +225,17 @@ final class SomeThing {
     }
 }
 
+
+$data = 'one';
+$opt = new \Inane\Stdlib\Options([
+    'one' => $data,
+    'two' => [
+        'two' => 2,
+        'three' => [
+            'four' => 'five',
+        ],
+    ],
+]);
 
 echo "\nREUSABLE:\n";
 $thing = new SomeThing($opt);

@@ -114,7 +114,7 @@ Sanitises an integer value or each value in an array by removing all characters 
 .Signature
 [source,php]
 ----
-public static function intSanitise(int|float|string|array $value): false|int|array
+public static function intSanitise(int|float|string|array $value): false|string|array
 ----
 
 .Parameters
@@ -127,7 +127,7 @@ public static function intSanitise(int|float|string|array $value): false|int|arr
 |The value or values to sanitise.
 |===
 
-.Returns: `false\|int\|array` — The sanitised integer value or values.
+.Returns: `false\|string\|array` — The sanitised integer string or strings.
 
 .Example
 [source,php]
@@ -146,7 +146,7 @@ By default, all characters except digits, plus and minus signs are removed. The 
 .Signature
 [source,php]
 ----
-public static function floatSanitise(int|float|string|array $value, bool $allowFraction = false, bool $allowThousand = false, bool $allowScientific = false): false|float|array
+public static function floatSanitise(int|float|string|array $value, bool $allowFraction = false, bool $allowThousand = false, bool $allowScientific = false): false|string|array
 ----
 
 .Parameters
@@ -171,7 +171,7 @@ public static function floatSanitise(int|float|string|array $value, bool $allowF
 |Whether to retain scientific notation.
 |===
 
-.Returns: `false\|float\|array` — The sanitised floating-point value or values.
+.Returns: `false\|string\|array` — The sanitised floating-point string or strings.
 
 .Example
 [source,php]

@@ -3,9 +3,9 @@
 :author: Philip Michael Raab
 :email: <philip@cathedral.co.za>
 :description: Common classes that cover a wide range of cases that are used throughout the inanepain libraries.
-:keywords: inanepain, inane, library, stdlib, json, xml, array, exception, notice, config
+:keywords: inanepain, inane, library, stdlib, json, xml, array, exception, config
 :copyright: Unlicense
-:homepage: https://gitgithub.com/inanepain/stdlib
+:homepage: https://github.com/inanepain/stdlib
 :revnumber: 0.12.0-dev
 :revdate: 2026-xx-xx
 :experimental:
@@ -39,6 +39,16 @@
 composer require {pkg-id}
 ----
 
+.requirements
+* PHP 8.6 or newer
+* the `ctype`, `intl`, `libxml` and `simplexml` extensions
+* `psr/container`
+
+Some features use other libraries, which are not installed automatically:
+
+* `ClassUtility` requires `inanepain/file`.
+* `FuzzyTimeTrait::fuzzyClock` requires `inanepain/datetime` when no `DateTime` is supplied.
+
 :leveloffset!:
 
 <<<
@@ -47,11 +57,11 @@ composer require {pkg-id}
 
 = Enum Bitmask
 
-This section documents the `BitmaskEnumTrait` used to add bitmask (flags) behaviour to backed `enum`s.
+This section documents the `EnumBitmaskTrait` used to add bitmask (flags) behaviour to backed `enum`s.
 
 == Overview
 
-`BitmaskEnumTrait` provides a concise API for working with integer bitmasks on PHP 8.5+ backed enums. It enables:
+`EnumBitmaskTrait` provides a concise API for working with integer bitmasks on PHP 8.6+ backed enums. It enables:
 
 - Combining multiple enum cases into a single integer mask
 - Checking if any or all cases are set in a mask
@@ -77,10 +87,10 @@ Static helpers on the enum using the trait:
 - `combine(self ...$flags): int` — ORs cases to a single mask.
 - `hasAny(int $mask): bool` — True if any defined case is present in the mask.
 - `hasAll(int $mask): bool` — True if all defined cases are present in the mask.
-- `has(int $mask, self $flag): bool` — True if the given case is present in the mask.
-- `add(int $mask, self $flag): int` — Returns a mask with the case added.
-- `remove(int $mask, self $flag): int` — Returns a mask with the case removed.
-- `list(int $mask): array<self>` — Returns the enum cases present in the mask.
+- `has(int $mask, int|self $flag): bool` — True if the given case or bits are present in the mask.
+- `add(int $mask, int|self $flag): int` — Returns a mask with the case added.
+- `remove(int $mask, int|self $flag): int` — Returns a mask with the case removed.
+- `list(int $mask): array<self>` — Returns the enum cases present in the mask, keyed by their position in `cases()`.
 
 Instance helpers in an enum case:
 
@@ -102,10 +112,10 @@ The following example shows a typical permission enum using the trait.
 <?php
 declare(strict_types=1);
 
-use Inane\Stdlib\Bitmask\BitmaskEnumTrait;
+use Inane\Stdlib\Bitmask\EnumBitmaskTrait;
 
 enum Permission: int {
-    use BitmaskEnumTrait;
+    use EnumBitmaskTrait;
 
     case Read    = 1 << 0; // 1
     case Write   = 1 << 1; // 2
@@ -136,7 +146,7 @@ $mask = Permission::add($mask, Permission::Delete);        // add Delete
 $mask = Permission::Write->removeFrom($mask);               // remove Write
 
 // List set flags
-$set = Permission::list($mask); // [Permission::Read, Permission::Delete]
+$set = Permission::list($mask); // [0 => Permission::Read, 3 => Permission::Delete]
 ----
 ====
 
@@ -176,13 +186,13 @@ All output classes share the same constructor and method:
 
 [source,php]
 ----
-public function __construct(protected mixed $inputData);
+public function __construct(protected mixed $inputData = null);
 
-public function output(): mixed;
+public function output(mixed $inputData = null): mixed;
 ----
 
 The `output()` method is lazy-loaded; the processing happens once and the result
-is cached in the `outputData` property.
+is cached in the `outputData` property. Passing different, non-null data to `output()` replaces the input and clears the cache.
 
 == Usage
 
@@ -195,8 +205,8 @@ it to an array accordingly.
 ----
 use Inane\Stdlib\Output\ArrayOutput;
 
-// From an object (recursive conversion)
-$output = new ArrayOutput($myObject);
+// From a Traversable object (recursive conversion)
+$output = new ArrayOutput(new ArrayIterator(['a' => 1]));
 $array = $output->output();
 
 // From a JSON string
@@ -212,15 +222,18 @@ $array = $output->output(); // ['a' => 1]
 
 1. If input is an **array**, it is returned as is.
 2. If input is a **string**:
+   - If it is **XML**, it is parsed to a `SimpleXMLElement` and then treated as an object.
    - Tries to decode as **JSON**.
    - If not JSON, tries to **unserialize**.
    - If both fail, wraps the string in an array: `[$input]`.
-3. If input is an **object**, it uses `iteratorToArrayDeep` to convert it recursively.
+3. If input is a **Traversable** object, it uses `iteratorToArrayDeep` to convert it recursively. Other objects throw a `\TypeError`.
 4. For any other type, it wraps the input in an array: `[$input]`.
 
 === JsonStringOutput
 
-Converts any input into a JSON string using `Inane\Stdlib\Json`.
+Converts input into a JSON string using `Inane\Stdlib\Json`.
+
+WARNING: String input is not currently supported and results in an `Error`.
 
 [source,php]
 ----
@@ -322,21 +335,11 @@ class MyCustomOutput extends AbstractOutput {
 
 A more complete example, using an `Output` class as a property.
 
-.Complete Eample
+.Complete Example
 [%collapsible]
 ====
 [source,php]
 ----
-$opt = new \Inane\Stdlib\Options([
-    'one' => $data,
-    'two' => [
-        'two' => 2,
-        'three' => [
-            'four' => 'five',
-        ],
-    ],
-]);
-
 final class SomeThing {
     /**
      * Handles the output data and processes it appropriately.
@@ -369,7 +372,7 @@ final class SomeThing {
      *
      * @throws \InvalidArgumentException If the provided output handler is invalid.
      */
-    public function setOutput(\Inane\Stdlib\Output\OutputInterface $outputHandler): void {
+    public function setOutputHandler(\Inane\Stdlib\Output\OutputInterface $outputHandler): void {
         $this->outputHandler = $outputHandler;
     }
 
@@ -385,6 +388,17 @@ final class SomeThing {
     }
 }
 
+
+$data = 'one';
+$opt = new \Inane\Stdlib\Options([
+    'one' => $data,
+    'two' => [
+        'two' => 2,
+        'three' => [
+            'four' => 'five',
+        ],
+    ],
+]);
 
 echo "\nREUSABLE:\n";
 $thing = new SomeThing($opt);
@@ -439,7 +453,7 @@ both PHP arrays and `ArrayAccess`/`Iterator` implementations.
 - `AddAndUpdate` — add missing keys and update existing keys (full overlay/recursive replace).
 
 Merging is recursive for nested arrays/objects that are arrays or implement
-`ArrayAccess`/`Iterator` on both source and target sides.
+`ArrayAccess` on both source and target sides. `AddOnly` leaves existing keys untouched, so it does not recurse into them.
 
 == API overview
 
@@ -512,11 +526,16 @@ $added = Merge::mergeOptionsAddOnly($defaults, ['timeout' => 5]);
 // Add and update (full overlay)
 $overlay = Merge::mergeOptionsAddAndUpdate($defaults, $env);
 // Includes 'extra' and applies nested updates
-```
+----
+====
 
 === Instance with a configurable method
 
-```php
+.Instance Example
+[%collapsible]
+====
+[source,php]
+----
 <?php
 use Inane\Stdlib\Merge\{Merge, MergeMethod};
 
@@ -784,7 +803,7 @@ Supports octal (prefix `0`) and hexadecimal (prefix `0x`) notation when the corr
 .Signature
 [source,php]
 ----
-public static function integerVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $allowOctal = false, bool $allowHex = false): bool
+public static function integerVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $allowOctal = false, bool $allowHex = false): mixed
 ----
 
 .Parameters
@@ -817,15 +836,15 @@ public static function integerVerify(mixed $int, mixed $default = false, ?int $m
 |When `true`, hexadecimal notation is accepted.
 |===
 
-.Returns: `bool` — `true` when the value passes integer validation, `false` otherwise.
+.Returns: `mixed` — The integer when validation passes; otherwise `$default` or `false`. A valid `0` is falsy, so compare with `!== false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::integerVerify(42);                        // true
-VerifyValue::integerVerify(42, false, 1, 100);         // true
+VerifyValue::integerVerify(42);                        // 42
+VerifyValue::integerVerify(42, false, 1, 100);         // 42
 VerifyValue::integerVerify(200, false, 1, 100);        // false
-VerifyValue::integerVerify('0x1A', false, null, null, false, true);  // true
+VerifyValue::integerVerify('0x1A', false, null, null, false, true);  // 26
 ----
 
 === intVerify
@@ -837,7 +856,7 @@ A convenience wrapper around `integerVerify()` that accepts a named options arra
 .Signature
 [source,php]
 ----
-public static function intVerify(mixed $int, array $options = []): bool
+public static function intVerify(mixed $int, array $options = []): mixed
 ----
 
 .Parameters
@@ -854,13 +873,13 @@ public static function intVerify(mixed $int, array $options = []): bool
 |Named validation options: `default`, `min`, `max`, `allowOctal`, `allowHex`.
 |===
 
-.Returns: `bool` — `true` when the value passes integer validation, `false` otherwise.
+.Returns: `mixed` — The integer when validation passes; otherwise `$default` or `false`. A valid `0` is falsy, so compare with `!== false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::intVerify(42, ['min' => 1, 'max' => 100]);   // true
-VerifyValue::intVerify('0xFF', ['allowHex' => true]);      // true
+VerifyValue::intVerify(42, ['min' => 1, 'max' => 100]);   // 42
+VerifyValue::intVerify('0xFF', ['allowHex' => true]);      // 255
 ----
 
 === floatVerify
@@ -870,7 +889,7 @@ Validates a float value with optional range and thousand-separator support.
 .Signature
 [source,php]
 ----
-public static function floatVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $acceptFloat = false): bool
+public static function floatVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $acceptFloat = false): mixed
 ----
 
 .Parameters
@@ -899,13 +918,13 @@ public static function floatVerify(mixed $int, mixed $default = false, ?int $min
 |When `true`, values containing a thousand separator (`,`) are accepted.
 |===
 
-.Returns: `bool` — `true` when the value passes float validation, `false` otherwise.
+.Returns: `mixed` — The float when validation passes; otherwise `$default` or `false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::floatVerify(3.14);                        // true
-VerifyValue::floatVerify('1,234.56', false, null, null, true);  // true
+VerifyValue::floatVerify(3.14);                        // 3.14
+VerifyValue::floatVerify('1,234.56', false, null, null, true);  // 1234.56
 VerifyValue::floatVerify('abc');                       // false
 ----
 
@@ -980,7 +999,7 @@ public static function domainVerify(mixed $value, bool $hostname = false): ?stri
 ----
 VerifyValue::domainVerify('example.com');          // 'example.com'
 VerifyValue::domainVerify('-bad.com', true);       // null
-VerifyValue::domainVerify('not a domain');         // null
+VerifyValue::domainVerify('not a domain', true);   // null
 ----
 
 === ipVerify
@@ -1073,7 +1092,7 @@ public static function macVerify(mixed $value, bool $normalise = false, string $
 ----
 VerifyValue::macVerify('00-1A-2B-3C-4D-5E');                    // '00-1A-2B-3C-4D-5E'
 VerifyValue::macVerify('00-1A-2B-3C-4D-5E', true);              // '00:1a:2b:3c:4d:5e'
-VerifyValue::macVerify('00.1A.2B.3C.4D.5E', true, '-');         // '00-1a-2b-3c-4d-5e'
+VerifyValue::macVerify('001A.2B3C.4D5E', true, '-');            // '00-1a-2b-3c-4d-5e'
 VerifyValue::macVerify('not-a-mac');                            // null
 ----
 
@@ -1199,7 +1218,7 @@ Sanitises an integer value or each value in an array by removing all characters 
 .Signature
 [source,php]
 ----
-public static function intSanitise(int|float|string|array $value): false|int|array
+public static function intSanitise(int|float|string|array $value): false|string|array
 ----
 
 .Parameters
@@ -1212,7 +1231,7 @@ public static function intSanitise(int|float|string|array $value): false|int|arr
 |The value or values to sanitise.
 |===
 
-.Returns: `false\|int\|array` — The sanitised integer value or values.
+.Returns: `false\|string\|array` — The sanitised integer string or strings.
 
 .Example
 [source,php]
@@ -1231,7 +1250,7 @@ By default, all characters except digits, plus and minus signs are removed. The 
 .Signature
 [source,php]
 ----
-public static function floatSanitise(int|float|string|array $value, bool $allowFraction = false, bool $allowThousand = false, bool $allowScientific = false): false|float|array
+public static function floatSanitise(int|float|string|array $value, bool $allowFraction = false, bool $allowThousand = false, bool $allowScientific = false): false|string|array
 ----
 
 .Parameters
@@ -1256,7 +1275,7 @@ public static function floatSanitise(int|float|string|array $value, bool $allowF
 |Whether to retain scientific notation.
 |===
 
-.Returns: `false\|float\|array` — The sanitised floating-point value or values.
+.Returns: `false\|string\|array` — The sanitised floating-point string or strings.
 
 .Example
 [source,php]
@@ -1513,11 +1532,11 @@ while ($limiter->canContinue) {
 .Limiting retries
 [source,php]
 ----
-$attempts = new StepLimiter(5);
+$retries = new StepLimiter(4); // the first attempt plus four retries
 
 do {
     $result = fetch();
-} while ($result === null && $attempts());
+} while ($result === null && $retries());
 
 if ($result === null) {
     // five attempts exhausted
@@ -1587,7 +1606,7 @@ public function __construct(
 |The value that is used when the state is off.
 |===
 
-.Throws: `InvalidArgumentException` — When invalid types are supplied for `$on` or `$off`.
+.Throws: `TypeError` — When invalid types are supplied for `$on` or `$off`.
 
 NOTE: The state is stored inverted on construction so that the first toggle yields `$initialState`. Consequently `$state` and `$value` report the opposite of `$initialState` until the first toggle.
 

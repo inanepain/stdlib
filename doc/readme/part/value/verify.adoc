@@ -199,7 +199,7 @@ Supports octal (prefix `0`) and hexadecimal (prefix `0x`) notation when the corr
 .Signature
 [source,php]
 ----
-public static function integerVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $allowOctal = false, bool $allowHex = false): bool
+public static function integerVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $allowOctal = false, bool $allowHex = false): mixed
 ----
 
 .Parameters
@@ -232,15 +232,15 @@ public static function integerVerify(mixed $int, mixed $default = false, ?int $m
 |When `true`, hexadecimal notation is accepted.
 |===
 
-.Returns: `bool` — `true` when the value passes integer validation, `false` otherwise.
+.Returns: `mixed` — The integer when validation passes; otherwise `$default` or `false`. A valid `0` is falsy, so compare with `!== false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::integerVerify(42);                        // true
-VerifyValue::integerVerify(42, false, 1, 100);         // true
+VerifyValue::integerVerify(42);                        // 42
+VerifyValue::integerVerify(42, false, 1, 100);         // 42
 VerifyValue::integerVerify(200, false, 1, 100);        // false
-VerifyValue::integerVerify('0x1A', false, null, null, false, true);  // true
+VerifyValue::integerVerify('0x1A', false, null, null, false, true);  // 26
 ----
 
 === intVerify
@@ -252,7 +252,7 @@ A convenience wrapper around `integerVerify()` that accepts a named options arra
 .Signature
 [source,php]
 ----
-public static function intVerify(mixed $int, array $options = []): bool
+public static function intVerify(mixed $int, array $options = []): mixed
 ----
 
 .Parameters
@@ -269,13 +269,13 @@ public static function intVerify(mixed $int, array $options = []): bool
 |Named validation options: `default`, `min`, `max`, `allowOctal`, `allowHex`.
 |===
 
-.Returns: `bool` — `true` when the value passes integer validation, `false` otherwise.
+.Returns: `mixed` — The integer when validation passes; otherwise `$default` or `false`. A valid `0` is falsy, so compare with `!== false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::intVerify(42, ['min' => 1, 'max' => 100]);   // true
-VerifyValue::intVerify('0xFF', ['allowHex' => true]);      // true
+VerifyValue::intVerify(42, ['min' => 1, 'max' => 100]);   // 42
+VerifyValue::intVerify('0xFF', ['allowHex' => true]);      // 255
 ----
 
 === floatVerify
@@ -285,7 +285,7 @@ Validates a float value with optional range and thousand-separator support.
 .Signature
 [source,php]
 ----
-public static function floatVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $acceptFloat = false): bool
+public static function floatVerify(mixed $int, mixed $default = false, ?int $min = null, ?int $max = null, bool $acceptFloat = false): mixed
 ----
 
 .Parameters
@@ -314,13 +314,13 @@ public static function floatVerify(mixed $int, mixed $default = false, ?int $min
 |When `true`, values containing a thousand separator (`,`) are accepted.
 |===
 
-.Returns: `bool` — `true` when the value passes float validation, `false` otherwise.
+.Returns: `mixed` — The float when validation passes; otherwise `$default` or `false`.
 
 .Example
 [source,php]
 ----
-VerifyValue::floatVerify(3.14);                        // true
-VerifyValue::floatVerify('1,234.56', false, null, null, true);  // true
+VerifyValue::floatVerify(3.14);                        // 3.14
+VerifyValue::floatVerify('1,234.56', false, null, null, true);  // 1234.56
 VerifyValue::floatVerify('abc');                       // false
 ----
 
@@ -395,7 +395,7 @@ public static function domainVerify(mixed $value, bool $hostname = false): ?stri
 ----
 VerifyValue::domainVerify('example.com');          // 'example.com'
 VerifyValue::domainVerify('-bad.com', true);       // null
-VerifyValue::domainVerify('not a domain');         // null
+VerifyValue::domainVerify('not a domain', true);   // null
 ----
 
 === ipVerify
@@ -488,6 +488,6 @@ public static function macVerify(mixed $value, bool $normalise = false, string $
 ----
 VerifyValue::macVerify('00-1A-2B-3C-4D-5E');                    // '00-1A-2B-3C-4D-5E'
 VerifyValue::macVerify('00-1A-2B-3C-4D-5E', true);              // '00:1a:2b:3c:4d:5e'
-VerifyValue::macVerify('00.1A.2B.3C.4D.5E', true, '-');         // '00-1a-2b-3c-4d-5e'
+VerifyValue::macVerify('001A.2B3C.4D5E', true, '-');            // '00-1a-2b-3c-4d-5e'
 VerifyValue::macVerify('not-a-mac');                            // null
 ----

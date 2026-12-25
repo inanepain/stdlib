@@ -24,7 +24,7 @@ both PHP arrays and `ArrayAccess`/`Iterator` implementations.
 - `AddAndUpdate` — add missing keys and update existing keys (full overlay/recursive replace).
 
 Merging is recursive for nested arrays/objects that are arrays or implement
-`ArrayAccess`/`Iterator` on both source and target sides.
+`ArrayAccess` on both source and target sides. `AddOnly` leaves existing keys untouched, so it does not recurse into them.
 
 == API overview
 
@@ -97,11 +97,16 @@ $added = Merge::mergeOptionsAddOnly($defaults, ['timeout' => 5]);
 // Add and update (full overlay)
 $overlay = Merge::mergeOptionsAddAndUpdate($defaults, $env);
 // Includes 'extra' and applies nested updates
-```
+----
+====
 
 === Instance with a configurable method
 
-```php
+.Instance Example
+[%collapsible]
+====
+[source,php]
+----
 <?php
 use Inane\Stdlib\Merge\{Merge, MergeMethod};
 

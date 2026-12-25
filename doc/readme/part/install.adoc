@@ -5,3 +5,13 @@
 ----
 composer require {pkg-id}
 ----
+
+.requirements
+* PHP 8.6 or newer
+* the `ctype`, `intl`, `libxml` and `simplexml` extensions
+* `psr/container`
+
+Some features use other libraries, which are not installed automatically:
+
+* `ClassUtility` requires `inanepain/file`.
+* `FuzzyTimeTrait::fuzzyClock` requires `inanepain/datetime` when no `DateTime` is supplied.

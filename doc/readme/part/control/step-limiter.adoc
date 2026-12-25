@@ -144,11 +144,11 @@ while ($limiter->canContinue) {
 .Limiting retries
 [source,php]
 ----
-$attempts = new StepLimiter(5);
+$retries = new StepLimiter(4); // the first attempt plus four retries
 
 do {
     $result = fetch();
-} while ($result === null && $attempts());
+} while ($result === null && $retries());
 
 if ($result === null) {
     // five attempts exhausted
