@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\stdlib
@@ -73,7 +73,7 @@ use const null;
  * @method int       unshift(mixed $values)                                                Prepend one or more elements to the beginning of an array
  * @method array     walk(callable $func)                                                Apply a user supplied function to every member of this array
  *
- * @version 0.2.1
+ * @version $Version$
  */
 class ArrayKit implements Arrayable, ArrayAccess {
     /**

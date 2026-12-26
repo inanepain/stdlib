@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\stdlib
@@ -28,7 +28,7 @@ use const false;
 /**
  * Core Enum Interface
  *
- * @version 0.1.1
+ * @version $Version$
  * @since   0.4.4
  *
  */

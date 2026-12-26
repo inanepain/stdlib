@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\stdlib
@@ -34,7 +34,7 @@ use const true;
 /**
  * Traversable To Array Trait
  *
- * @version 0.1.0
+ * @version $Version$
  */
 trait TraversableToArray {
     /**

@@ -9,7 +9,7 @@
  *
  * $Date$
  *
- * PHP version 8.5
+ * PHP version 8.6
  *
  * @author   Philip Michael Raab<philip@cathedral.co.za>
  * @package  inanepain\stdlib
@@ -30,7 +30,7 @@ use function max;
  *
  * Call the object returns a boolean indicating whether the step can continue.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class StepLimiter {
     /**
