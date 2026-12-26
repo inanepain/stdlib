@@ -46,7 +46,7 @@ use const PHP_INT_MAX;
  *
  * Converts spelt numbers to digits and digits to spelt words.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class NumericalWords {
     /**

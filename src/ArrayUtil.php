@@ -64,7 +64,7 @@ use const null;
 /**
  * Array Utility
  *
- * @version 0.3.3
+ * @version $Version$
  */
 class ArrayUtil {
     /**

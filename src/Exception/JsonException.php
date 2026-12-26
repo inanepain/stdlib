@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if JSON_THROW_ON_ERROR option is set for Json::encode() or Json::decode(). code contains the error type, for possible values see json_last_error().
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.1.0
+ * @version $Version$
  */
 class JsonException extends Exception {
     protected $code = 800;

@@ -26,7 +26,7 @@ use function array_reduce;
 /**
  * Trait for adding bitmask functionality to enums.
  *
- * @version 0.2.0
+ * @version $Version$
  */
 trait EnumBitmaskTrait {
     /**

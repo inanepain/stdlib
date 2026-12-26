@@ -28,7 +28,7 @@ namespace Inane\Stdlib\Exception;
  *
  * Required item not found.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class NotFoundException extends Exception {
     protected $code = 760;

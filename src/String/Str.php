@@ -61,7 +61,7 @@ use const STR_PAD_RIGHT;
 /**
  * Str
  *
- * @version 0.7.2
+ * @version $Version$
  * @property-read int $length
  * @property string   $string
  *

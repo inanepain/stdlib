@@ -40,7 +40,7 @@ use const PHP_EOL;
  *
  * Recursive object/variable parser
  *
- * @version 1.1.0
+ * @version $Version$
  */
 class ObjectParser {
     /**

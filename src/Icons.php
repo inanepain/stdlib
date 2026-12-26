@@ -28,7 +28,7 @@ namespace Inane\Stdlib;
  *
  * Icons for easy reference
  *
- * @version 1.0.0
+ * @version $Version$
  */
 enum Icons: string {
     case Cross = '✗';

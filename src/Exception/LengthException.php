@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if a length is invalid.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class LengthException extends LogicException {
 }

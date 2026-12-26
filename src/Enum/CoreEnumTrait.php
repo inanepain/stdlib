@@ -33,7 +33,7 @@ use const null;
  *
  * @since 0.4.6
  *
- * @version 0.1.0
+ * @version $Version$
  */
 trait CoreEnumTrait {
 	/**

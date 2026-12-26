@@ -77,7 +77,7 @@ namespace Inane\Stdlib\Exception;
  *  - 360: InvalidPropertyException
  *  - 780: FileException
  *
- * @version 1.0.0
+ * @version $Version$
  */
 interface ExceptionInterface {
 }

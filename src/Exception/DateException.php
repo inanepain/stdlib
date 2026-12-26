@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Parent class of Date/Time exceptions, for issues that come to light due to user input, or free form text arguments that need to be parsed.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.1.0
+ * @version $Version$
  */
 class DateException extends Exception {
     protected $code = 800;

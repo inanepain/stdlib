@@ -45,7 +45,7 @@ use function random_int;
  *  - ARRAY_AS_PROPS set
  *  - Arrays converted to ArrayObject
  *
- * @version 0.2.2
+ * @version $Version$
  */
 class ArrayObject extends SystemArrayObject implements Arrayable, JSONable {
     /**

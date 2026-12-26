@@ -34,7 +34,7 @@ use const null;
  * Magic GET/SET reject property
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.3.0
+ * @version $Version$
  */
 class InvalidPropertyException extends LogicException {
     protected $message = 'Property exception: `magic_property_properties` property invalid';   // exception message

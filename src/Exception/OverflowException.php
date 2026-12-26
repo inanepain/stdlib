@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown when adding an element to a full container.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class OverflowException extends RuntimeException {
 }

@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if a callback refers to an undefined function or if some arguments are missing.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class BadFunctionCallException extends LogicException {
 }

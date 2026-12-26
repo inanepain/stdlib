@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if a value is not a valid key. This represents errors that cannot be detected at compile time.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class OutOfBoundsException extends RuntimeException {
 }

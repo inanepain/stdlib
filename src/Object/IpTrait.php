@@ -32,7 +32,7 @@ use function array_key_exists;
  *
  * @since 0.4.6
  *
- * @version 1.0.1
+ * @version $Version$
  */
 trait IpTrait {
 

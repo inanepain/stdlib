@@ -32,7 +32,7 @@ use function substr;
 /**
  * String Utility
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class StringUtility {
     /**

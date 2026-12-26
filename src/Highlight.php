@@ -38,7 +38,7 @@ use const null;
  *
  * PHP highlight values
  *
- * @version 0.4.0
+ * @version $Version$
  */
 enum Highlight {
     /**

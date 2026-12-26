@@ -26,7 +26,7 @@ namespace Inane\Stdlib\Converters;
 /**
  * JSON Export Interface
  *
- * @version 0.1.0
+ * @version $Version$
  */
 interface JSONable extends \JsonSerializable {
     /**

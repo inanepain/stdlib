@@ -28,7 +28,7 @@ namespace Inane\Stdlib\Converters;
  *
  * Array Export Interface. Methods to export an object as a standard array type.
  *
- * @version 0.1.1
+ * @version $Version$
  */
 interface Arrayable {
     /**

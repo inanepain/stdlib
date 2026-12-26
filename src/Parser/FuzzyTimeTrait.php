@@ -30,7 +30,7 @@ use function round;
 /**
  * Trait FuzzyTime
  *
- * @version 0.5.0
+ * @version $Version$
  */
 trait FuzzyTimeTrait {
     /**

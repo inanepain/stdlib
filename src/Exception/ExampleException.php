@@ -28,7 +28,7 @@ namespace Inane\Stdlib\Exception;
  *
  * Example of new Exception
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class ExampleException extends Exception {
     protected $message = 'Example exception';    // exception message

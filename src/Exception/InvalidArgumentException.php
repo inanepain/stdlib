@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if an argument is not of the expected type.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.3.0
+ * @version $Version$
  */
 class InvalidArgumentException extends LogicException {
     // base code for invalid argument exceptions

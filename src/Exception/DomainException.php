@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if a value does not adhere to a defined valid data domain.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class DomainException extends LogicException {
 }

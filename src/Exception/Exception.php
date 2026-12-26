@@ -29,7 +29,7 @@ use Throwable;
 /**
  * Exception
  *
- * @version 0.3.2
+ * @version $Version$
  */
 class Exception extends SystemException implements ExceptionInterface {
     /**

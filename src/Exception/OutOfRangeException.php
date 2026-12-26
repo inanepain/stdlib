@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown when an illegal index was requested. This represents errors that should be detected at compile time.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class OutOfRangeException extends LogicException {
 }

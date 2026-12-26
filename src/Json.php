@@ -56,7 +56,7 @@ use const true;
 /**
  * JSON en/decoder
  *
- * @version 0.4.0
+ * @version $Version$
  */
 class Json {
     //#region Properties
@@ -115,10 +115,10 @@ class Json {
      *
      * Optionally also write to $file.
      *
-     * @version 0.1.3 - [options->hex=false]
-     * @version 0.3.0 - [options->escape=true]
-     * @version 0.3.0 - also write to file
-     * @version 0.4.0 - [options->onerror='']
+     * @version $Version$ - [options->hex=false]
+     * @version $Version$ - [options->escape=true]
+     * @version $Version$ - also write to file
+     * @version $Version$ - [options->onerror='']
      *
      * @param mixed            $data    The data to be encoded. Can be of any type.
      * @param array            $options An associative array of encoding options. Supported keys:

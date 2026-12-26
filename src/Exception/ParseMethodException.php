@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Magic GET/SET property parse matches no method
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class ParseMethodException extends LogicException {
     protected $message = 'Method exception';   // exception message

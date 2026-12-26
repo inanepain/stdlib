@@ -33,7 +33,7 @@ use const true;
 /**
  * Enum: Operating Systems
  *
- * @version 0.1.0
+ * @version $Version$
  */
 enum Os: string implements CoreEnumInterface {
 	/** BSD family systems. */

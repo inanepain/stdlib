@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown if an error which can only be found on runtime occurs.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.1.0
+ * @version $Version$
  */
 class ReflectionException extends Exception {
     protected $code = 700;

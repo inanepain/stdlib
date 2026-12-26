@@ -26,7 +26,7 @@ namespace Inane\Stdlib\Exception;
 /**
  * ConfigurationException
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class ConfigurationException extends Exception {
 }

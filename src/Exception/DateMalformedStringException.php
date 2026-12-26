@@ -29,7 +29,7 @@ namespace Inane\Stdlib\Exception;
  * Parent class of Date/Time exceptions, for issues that come to light due to user input or free form text arguments that need to be parsed.
  *
  * @implements ExceptionInterface
- * @version 0.1.0
+ * @version $Version$
  */
 class DateMalformedStringException extends DateException {
     /**

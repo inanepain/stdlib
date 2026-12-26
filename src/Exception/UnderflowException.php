@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception thrown when performing an invalid operation on an empty container, such as removing an element.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class UnderflowException extends RuntimeException {
 }

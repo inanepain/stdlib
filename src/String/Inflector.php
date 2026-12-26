@@ -40,7 +40,7 @@ use function ucwords;
 /**
  * Inflector
  *
- * @version 1.2.0
+ * @version $Version$
  */
 class Inflector {
     /**

@@ -27,7 +27,7 @@ namespace Inane\Stdlib\Exception;
  * Exception that represents error in the program logic. This kind of exception should lead directly to a fix in your code.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.2.0
+ * @version $Version$
  */
 class LogicException extends Exception {
 }

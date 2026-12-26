@@ -26,7 +26,7 @@ namespace Inane\Stdlib\String;
 /**
  * String Capitalisation
  *
- * @version 0.3.0
+ * @version $Version$
  */
 enum Capitalisation: string {
 	case Ignore     	  = 'Ignore';

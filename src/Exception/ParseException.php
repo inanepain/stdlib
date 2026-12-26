@@ -28,7 +28,7 @@ namespace Inane\Stdlib\Exception;
  *
  * Parsing related exceptions.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class ParseException extends Exception {
     protected $code = 300;

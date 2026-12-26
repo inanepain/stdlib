@@ -43,7 +43,7 @@ use const null;
  * else
  * pathObject is set to `data`
  *
- * @version 0.1.0
+ * @version $Version$
  */
 trait ArrayPathAccessTrait {
     // protected string $pathArrayProperty = 'data';

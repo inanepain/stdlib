@@ -32,7 +32,7 @@ use InvalidArgumentException;
  * into a specific output format. This class ensures that the necessary methods and
  * properties are implemented by its subclasses.
  *
- * @version 0.2.0
+ * @version $Version$
  */
 abstract class AbstractOutput implements OutputInterface {
     /**

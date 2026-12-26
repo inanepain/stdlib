@@ -28,7 +28,7 @@ namespace Inane\Stdlib\Exception;
  *
  * Code only a stub and needs completing.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class StubException extends Exception {
 }
